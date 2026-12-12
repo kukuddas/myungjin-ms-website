@@ -17,10 +17,24 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")setMenu(fals
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
 },{threshold:.16});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal").forEach((el,index)=>{
+  el.style.setProperty("--reveal-delay",(index%3)*90+"ms");
+  observer.observe(el);
+});
+
+const statement=document.querySelector(".statement");
+const chapterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>entry.target.classList.toggle("chapter-active",entry.isIntersecting));
+},{threshold:.42});
+chapterObserver.observe(statement);
 
 const heroBg=document.querySelector(".hero-bg");
 const processBg=document.querySelector(".process-bg");
+const chapterTransitions=[...document.querySelectorAll(".chapter-transition")];
+const chapterSections=[...document.querySelectorAll("[data-chapter]")];
+const progressLabel=document.getElementById("progressLabel");
+const progressNumber=document.getElementById("progressNumber");
+const progressBar=document.getElementById("progressBar");
 let ticking=false;
 function updateScroll(){
   const y=window.scrollY;
@@ -31,6 +45,20 @@ function updateScroll(){
     const rect=process.getBoundingClientRect();
     if(rect.top<window.innerHeight&&rect.bottom>0)processBg.style.transform="translateY("+(-rect.top*.045)+"px) scale(1.08)";
   }
+  chapterTransitions.forEach(chapter=>{
+    const rect=chapter.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(window.innerHeight+rect.height*.35)));
+    chapter.style.setProperty("--chapter-progress",progress.toFixed(3));
+  });
+  let activeIndex=0;
+  chapterSections.forEach((section,index)=>{
+    const rect=section.getBoundingClientRect();
+    if(rect.top<=window.innerHeight*.48)activeIndex=index;
+  });
+  const active=chapterSections[activeIndex];
+  progressLabel.textContent=active.dataset.chapter;
+  progressNumber.textContent=String(activeIndex+1).padStart(2,"0")+" / "+String(chapterSections.length).padStart(2,"0");
+  progressBar.style.transform="translateY("+(activeIndex*100)+"%)";
   ticking=false;
 }
 window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});

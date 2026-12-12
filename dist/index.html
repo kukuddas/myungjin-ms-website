@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#151515">
   <meta name="description" content="돈육 가공과 포장을 전문으로 하는 농업회사법인 주식회사 명진엠에스">
   <title>명진엠에스 | 신선함의 기준을 만듭니다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
 </head>
@@ -27,6 +30,12 @@
     </button>
   </header>
 
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="progressLabel">INTRO</span>
+    <i><b id="progressBar"></b></i>
+    <em id="progressNumber">01 / 06</em>
+  </div>
+
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
     <div class="menu-inner">
       <p class="menu-kicker">MYUNGJIN MS</p>
@@ -42,7 +51,7 @@
   </aside>
 
   <main id="content">
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-chapter="INTRO">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
@@ -57,7 +66,7 @@
       </div>
     </section>
 
-    <section class="manifesto section" id="about">
+    <section class="manifesto section" id="about" data-chapter="ABOUT">
       <div class="section-tag reveal"><span>ABOUT US</span><span>농업회사법인 주식회사 명진엠에스</span></div>
       <div class="manifesto-grid">
         <h2 class="display-title reveal">좋은 고기의 기준은<br><em>보이지 않는 과정</em>에서<br>완성됩니다.</h2>
@@ -69,7 +78,17 @@
       <div class="word-band" aria-hidden="true"><span>FRESHNESS · PRECISION · TRUST · FRESHNESS · PRECISION · TRUST ·</span></div>
     </section>
 
-    <section class="business section dark" id="business">
+    <section class="chapter-transition chapter-dark" aria-label="사업영역으로 전환">
+      <div class="chapter-sweep"></div>
+      <div class="chapter-copy">
+        <p>FROM PHILOSOPHY TO PRACTICE</p>
+        <span>다음 이야기</span>
+        <h2>BUSINESS</h2>
+        <small>생각을 실제 공정으로 옮기는 방식</small>
+      </div>
+    </section>
+
+    <section class="business section dark" id="business" data-chapter="BUSINESS">
       <div class="section-tag light reveal"><span>WHAT WE DO</span><span>돈육 가공의 한 흐름을 설계합니다</span></div>
       <div class="business-grid">
         <div class="business-visual reveal">
@@ -93,7 +112,17 @@
       </div>
     </section>
 
-    <section class="process" id="process">
+    <section class="chapter-transition chapter-red" aria-label="생산공정으로 전환">
+      <div class="chapter-sweep"></div>
+      <div class="chapter-copy">
+        <p>FROM PROCESSING TO DELIVERY</p>
+        <span>다음 이야기</span>
+        <h2>PROCESS</h2>
+        <small>가공에서 출고까지 이어지는 한 흐름</small>
+      </div>
+    </section>
+
+    <section class="process" id="process" data-chapter="PROCESS">
       <div class="process-bg" aria-hidden="true"></div>
       <div class="process-overlay"></div>
       <div class="process-content">
@@ -107,13 +136,14 @@
       </div>
     </section>
 
-    <section class="statement section">
+    <section class="statement section" data-chapter="STANDARD">
+      <div class="statement-wipe" aria-hidden="true"></div>
       <p class="statement-small reveal">FROM PROCESS TO PLATE</p>
       <h2 class="reveal">정직한 과정이<br>신선한 내일을 만듭니다.</h2>
       <p class="statement-copy reveal">명진엠에스는 식품 가공 현장에서 쌓아온 경험을 바탕으로<br>돈육 가공과 포장의 기본을 지켜갑니다.</p>
     </section>
 
-    <section class="contact" id="contact">
+    <section class="contact" id="contact" data-chapter="CONTACT">
       <div class="contact-head">
         <p class="eyebrow reveal">CONTACT & LOCATION</p>
         <h2 class="reveal">명진엠에스와<br>함께 이야기하세요.</h2>
