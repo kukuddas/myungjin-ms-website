@@ -35,6 +35,7 @@ const chapterSections=[...document.querySelectorAll("[data-chapter]")];
 const progressLabel=document.getElementById("progressLabel");
 const progressNumber=document.getElementById("progressNumber");
 const progressBar=document.getElementById("progressBar");
+progressBar.style.height=(100/chapterSections.length)+"%";
 let ticking=false;
 function updateScroll(){
   const y=window.scrollY;
