@@ -16,7 +16,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")setMenu(fals
 
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
-},{threshold:.16});
+},{threshold:.1,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach((el,index)=>{
   el.style.setProperty("--reveal-delay",(index%3)*90+"ms");
   observer.observe(el);
@@ -40,11 +40,11 @@ let ticking=false;
 function updateScroll(){
   const y=window.scrollY;
   header.classList.toggle("scrolled",y>40);
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    heroBg.style.transform="translateY("+(y*.12)+"px) scale(1.04)";
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.innerWidth>900){
+    heroBg.style.transform="translateY("+(y*.07)+"px) scale(1.04)";
     const process=document.querySelector(".process");
     const rect=process.getBoundingClientRect();
-    if(rect.top<window.innerHeight&&rect.bottom>0)processBg.style.transform="translateY("+(-rect.top*.045)+"px) scale(1.08)";
+    if(rect.top<window.innerHeight&&rect.bottom>0)processBg.style.transform="translateY("+(-rect.top*.025)+"px) scale(1.06)";
   }
   chapterTransitions.forEach(chapter=>{
     const rect=chapter.getBoundingClientRect();
