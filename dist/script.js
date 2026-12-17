@@ -14,24 +14,34 @@ menuToggle.addEventListener("click",()=>setMenu(!menuPanel.classList.contains("o
 menuPanel.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setMenu(false)));
 document.addEventListener("keydown",event=>{if(event.key==="Escape")setMenu(false)});
 
+const chapterSections=[...document.querySelectorAll("[data-chapter]")];
+chapterSections.forEach(section=>{
+  section.classList.add("chapter-step");
+  section.querySelectorAll(".reveal").forEach((el,index)=>{
+    el.style.setProperty("--reveal-delay",Math.min(index*70,350)+"ms");
+  });
+  if(!section.classList.contains("hero")){
+    const stamp=document.createElement("span");
+    stamp.className="chapter-stamp";
+    stamp.setAttribute("aria-hidden","true");
+    stamp.textContent=section.dataset.chapter;
+    section.prepend(stamp);
+  }
+});
+
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
 },{threshold:.1,rootMargin:"0px 0px -8% 0px"});
-document.querySelectorAll(".reveal").forEach((el,index)=>{
-  el.style.setProperty("--reveal-delay",(index%3)*90+"ms");
-  observer.observe(el);
-});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-const statement=document.querySelector(".statement");
 const chapterObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>entry.target.classList.toggle("chapter-active",entry.isIntersecting));
-},{threshold:.42});
-chapterObserver.observe(statement);
+},{threshold:.18,rootMargin:"-12% 0px -28% 0px"});
+chapterSections.forEach(section=>chapterObserver.observe(section));
 
 const heroBg=document.querySelector(".hero-bg");
 const processBg=document.querySelector(".process-bg");
 const chapterTransitions=[...document.querySelectorAll(".chapter-transition")];
-const chapterSections=[...document.querySelectorAll("[data-chapter]")];
 const progressLabel=document.getElementById("progressLabel");
 const progressNumber=document.getElementById("progressNumber");
 const progressBar=document.getElementById("progressBar");
