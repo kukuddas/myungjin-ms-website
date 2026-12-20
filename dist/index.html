@@ -20,11 +20,11 @@
       <span class="logo-type"><strong>명진엠에스</strong><small>MYUNGJIN MEAT SOLUTIONS</small></span>
     </a>
     <nav class="desktop-nav" aria-label="주요 메뉴">
+      <a href="#shop">온라인몰</a>
       <a href="#about">회사소개</a>
       <a href="#business">사업역량</a>
       <a href="#packaging">포장솔루션</a>
       <a href="#quality">품질관리</a>
-      <a href="#facility">시설</a>
       <a href="#inquiry">견적문의</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="전체 메뉴 열기">
@@ -40,27 +40,104 @@
 
   <aside class="menu-panel" id="menuPanel" aria-hidden="true">
     <div class="menu-inner">
-      <p class="menu-kicker">MYUNGJIN MS</p>
+      <div class="menu-heading">
+        <p class="menu-kicker">MYUNGJIN MS</p>
+        <strong>메뉴</strong>
+        <span>필요한 정보를 빠르게 찾아보세요.</span>
+      </div>
       <nav aria-label="전체 메뉴">
-        <a href="#home"><span>Home</span><em>첫 화면</em></a>
-        <a href="#about"><span>About</span><em>회사소개</em></a>
-        <a href="#business"><span>Capability</span><em>사업역량</em></a>
-        <a href="#packaging"><span>Packaging</span><em>포장 솔루션</em></a>
-        <a href="#quality"><span>Quality</span><em>품질관리</em></a>
-        <a href="#facility"><span>Facility</span><em>생산시설</em></a>
-        <a href="#history"><span>History</span><em>주요 연혁</em></a>
-        <a href="#contact"><span>Contact</span><em>사업장 안내</em></a>
+        <a href="#home"><span>첫 화면</span><em>Home</em></a>
+        <a href="#shop"><span>온라인몰</span><em>Shop</em></a>
+        <a href="#about"><span>회사소개</span><em>About</em></a>
+        <a href="#business"><span>사업역량</span><em>Capability</em></a>
+        <a href="#packaging"><span>포장 솔루션</span><em>Packaging</em></a>
+        <a href="#quote-catalog"><span>품목별 견적</span><em>Estimate</em></a>
+        <a href="#quality"><span>품질관리</span><em>Quality</em></a>
+        <a href="#facility"><span>생산시설</span><em>Facility</em></a>
+        <a href="#contact"><span>사업장 안내</span><em>Contact</em></a>
       </nav>
-      <div class="menu-contact"><span>진천공장</span><a href="tel:0437537110">043. 753. 7110</a></div>
+      <button class="menu-cart-button shop-cart-open" type="button"><span>일반 장바구니</span><strong class="cart-count" aria-label="장바구니 상품 수">0</strong></button>
+      <button class="menu-quote-button" id="menuQuoteButton" type="button">
+        <span>견적 바구니</span><strong class="quote-count" aria-label="담긴 품목 수">0</strong>
+      </button>
+      <div class="menu-contact"><span>진천공장 상담</span><a href="tel:0437537110">043. 753. 7110</a></div>
     </div>
   </aside>
 
   <nav class="quick-bar" aria-label="빠른 메뉴">
-    <a class="quick-primary" href="#inquiry"><span>Q</span><strong>견적 문의</strong></a>
+    <button class="shop-cart-open" type="button"><span>CART <b class="cart-count">0</b></span><strong>장바구니</strong></button>
+    <button class="quick-primary quote-open" type="button"><span>Q <b class="quote-count">0</b></span><strong>견적 바구니</strong></button>
     <a href="tel:0437537110"><span>TEL</span><strong>전화 상담</strong></a>
-    <a href="#contact"><span>MAP</span><strong>오시는 길</strong></a>
     <a href="#home"><span>TOP</span><strong>맨 위로</strong></a>
   </nav>
+
+  <div class="shop-backdrop" id="shopBackdrop" aria-hidden="true"></div>
+  <div class="product-modal" id="productModal" aria-hidden="true">
+    <article class="product-modal-card" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button class="product-modal-close" id="productModalClose" type="button" aria-label="상품 상세 닫기">×</button>
+      <div class="product-modal-image"><img id="productModalImage" src="./assets/products.png" alt=""></div>
+      <div class="product-modal-copy"><span id="productModalCategory"></span><h2 id="productModalTitle"></h2><p id="productModalDescription"></p><dl><div><dt>판매 단위</dt><dd id="productModalUnit"></dd></div><div><dt>보관 방법</dt><dd>상품별 냉장·냉동 표기 예정</dd></div><div><dt>배송 안내</dt><dd>정식 판매 전 배송 정책 확정 예정</dd></div></dl><div class="product-modal-price"><strong id="productModalPrice"></strong><small>예시 가격</small></div><div class="product-modal-actions"><label><span>수량</span><input id="productModalQty" type="number" min="1" max="99" value="1"></label><button id="productModalAdd" type="button">장바구니 담기</button></div></div>
+    </article>
+  </div>
+  <aside class="shop-cart" id="shopCart" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="shopCartTitle">
+    <div class="shop-cart-head">
+      <div><span>SHOPPING CART</span><h2 id="shopCartTitle">장바구니 <b class="cart-count">0</b></h2></div>
+      <button class="shop-cart-close" id="shopCartClose" type="button" aria-label="장바구니 닫기">×</button>
+    </div>
+    <div class="shop-cart-body">
+      <div class="shop-demo-note"><strong>판매 준비용 데모</strong><span>현재 상품과 가격은 예시이며 실제 주문은 접수되지 않습니다.</span></div>
+      <div class="shop-cart-items" id="shopCartItems"></div>
+      <div class="shop-cart-empty" id="shopCartEmpty"><strong>장바구니가 비어 있습니다.</strong><span>온라인몰에서 상품을 담아보세요.</span><a href="#shop" id="shopBrowse">상품 보러가기</a></div>
+    </div>
+    <div class="shop-cart-summary">
+      <dl><div><dt>상품 합계</dt><dd id="shopSubtotal">0원</dd></div><div><dt>배송비</dt><dd id="shopShipping">정책 확정 전</dd></div><div><dt>예상 결제금액</dt><dd id="shopTotal">0원</dd></div></dl>
+      <button id="checkoutOpen" type="button">주문서 작성</button>
+    </div>
+  </aside>
+
+  <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+    <div class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="checkout-close" id="checkoutClose" type="button" aria-label="주문서 닫기">×</button>
+      <div class="checkout-heading"><span>CHECKOUT PREVIEW</span><h2 id="checkoutTitle">주문서 작성</h2><p>실제 결제 연동 전 화면입니다. 입력 정보는 전송되거나 저장되지 않습니다.</p></div>
+      <form id="checkoutForm">
+        <fieldset><legend>주문자 정보</legend><div class="checkout-grid"><label><span>이름</span><input name="name" autocomplete="name" required></label><label><span>연락처</span><input name="phone" type="tel" autocomplete="tel" required></label><label class="wide"><span>이메일</span><input name="email" type="email" autocomplete="email"></label></div></fieldset>
+        <fieldset><legend>배송지 정보</legend><div class="checkout-grid"><label class="wide"><span>주소</span><input name="address" autocomplete="street-address" placeholder="PG·배송 시스템 연결 후 주소 검색 적용" required></label><label class="wide"><span>배송 요청사항</span><input name="deliveryMemo" placeholder="예: 문 앞에 놓아주세요"></label></div></fieldset>
+        <fieldset><legend>결제수단</legend><div class="payment-options"><label><input type="radio" name="payment" value="card" checked><span>신용·체크카드</span></label><label><input type="radio" name="payment" value="transfer"><span>계좌이체</span></label><label><input type="radio" name="payment" value="easy"><span>간편결제</span></label></div></fieldset>
+        <div class="checkout-total"><span>예상 결제금액</span><strong id="checkoutTotal">0원</strong></div>
+        <button class="checkout-submit" type="submit">주문 화면 확인하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="quote-backdrop" id="quoteBackdrop" aria-hidden="true"></div>
+  <aside class="quote-drawer" id="quoteDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quoteDrawerTitle">
+    <div class="quote-drawer-head">
+      <div><span>ESTIMATE CART</span><h2 id="quoteDrawerTitle">견적 바구니 <b class="quote-count">0</b></h2></div>
+      <button class="quote-close" id="quoteClose" type="button" aria-label="견적 바구니 닫기">×</button>
+    </div>
+    <div class="quote-drawer-body">
+      <p class="quote-guide">가격 결제가 아닌 상담 준비용입니다. 제품별로 아는 항목만 선택해 주세요.</p>
+      <div class="quote-items" id="quoteItems"></div>
+      <div class="quote-empty" id="quoteEmpty">
+        <strong>아직 담긴 품목이 없습니다.</strong>
+        <span>아래 품목에서 필요한 제품을 먼저 담아보세요.</span>
+        <a href="#quote-catalog" id="quoteBrowse">품목 둘러보기</a>
+      </div>
+      <form class="quote-contact" id="quoteForm">
+        <h3>상담 받을 정보</h3>
+        <div class="quote-field-grid">
+          <label><span>업체명 또는 성함</span><input type="text" name="customer" placeholder="예: ○○정육점"></label>
+          <label><span>연락처</span><input type="tel" name="phone" inputmode="tel" placeholder="예: 010-0000-0000"></label>
+        </div>
+        <label><span>전체 요청사항</span><textarea name="memo" rows="3" placeholder="납품 희망 일정, 판매처 등 추가 내용을 적어주세요."></textarea></label>
+      </form>
+    </div>
+    <div class="quote-drawer-foot">
+      <p>작성 내용은 이 기기에 임시 저장되며 자동 전송되지 않습니다.</p>
+      <div><button class="quote-copy" id="quoteCopy" type="button">상담 내용 복사</button><a href="tel:0437537110">전화 상담</a></div>
+    </div>
+  </aside>
+  <div class="quote-toast" id="quoteToast" role="status" aria-live="polite"></div>
 
   <main id="content">
     <section class="hero" id="home" data-chapter="INTRO">
@@ -70,7 +147,7 @@
         <p class="eyebrow reveal">MEAT PROCESSING · PACKAGING</p>
         <h1 class="reveal"><span>기준을 다듬고,</span><span>신선함을 완성하다.</span></h1>
         <p class="hero-copy reveal">농장에서 식탁으로 이어지는 과정 속에서<br>돈육 가공의 본질에 집중합니다.</p>
-        <a class="hero-cta reveal" href="#about">명진엠에스 알아보기</a>
+        <div class="hero-actions reveal"><a class="hero-shop" href="#shop">온라인몰 둘러보기</a><a class="hero-cta" href="#about">명진엠에스 알아보기</a></div>
         <div class="hero-points reveal" aria-label="주요 서비스">
           <span>축산물 가공</span><span>맞춤 포장</span><span>냉장·냉동 출고</span>
         </div>
@@ -78,6 +155,23 @@
       <div class="hero-foot">
         <span>AGRICULTURAL CORPORATION</span>
         <span class="scroll-line">SCROLL</span>
+      </div>
+    </section>
+
+    <section class="shop section" id="shop" data-chapter="SHOP">
+      <div class="chapter-frame shop-frame">
+        <div class="section-tag reveal"><span>MYUNGJIN ONLINE SHOP</span><span>가정에서 간편하게 만나는 명진엠에스</span></div>
+        <div class="shop-head">
+          <div><p class="eyebrow reveal">FRESH PICKS FOR HOME</p><h2 class="display-title impact-title reveal">일상의 식탁에<br><em>신선함을 바로.</em></h2></div>
+          <div class="shop-intro reveal"><strong>일반 구매와 기업 견적을 분리했습니다.</strong><p>소량 완제품은 온라인몰에서, 대량·맞춤 가공은 견적 바구니에서 편리하게 확인할 수 있습니다.</p><span>※ 아래 상품명과 가격은 쇼핑몰 구축용 예시입니다.</span></div>
+        </div>
+        <div class="shop-toolbar reveal">
+          <div class="shop-categories" id="shopCategories" aria-label="상품 카테고리"><button class="active" type="button" data-category="all">전체</button><button type="button" data-category="beef">한우</button><button type="button" data-category="pork">돈육</button><button type="button" data-category="gift">선물세트</button><button type="button" data-category="processed">가공식품</button></div>
+          <label class="shop-search"><span class="sr-only">상품 검색</span><input id="shopSearch" type="search" placeholder="상품명을 검색하세요"><b>검색</b></label>
+          <label class="shop-sort"><span class="sr-only">상품 정렬</span><select id="shopSort"><option value="featured">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">상품명순</option></select></label>
+        </div>
+        <div class="shop-product-grid" id="shopProductGrid"></div>
+        <div class="shop-benefits reveal"><article><strong>저온 배송</strong><span>냉장·냉동 배송 정책 연결 예정</span></article><article><strong>안전 결제</strong><span>PG 계약 후 카드·간편결제 연결</span></article><article><strong>주문 조회</strong><span>회원·비회원 주문조회 기능 연결</span></article><article><strong>기업 구매</strong><span><a href="#quote-catalog">대량·맞춤 견적 바로가기</a></span></article></div>
       </div>
     </section>
 
@@ -199,6 +293,34 @@
       </div>
     </section>
 
+    <section class="quote-catalog section" id="quote-catalog" data-chapter="ESTIMATE">
+      <div class="chapter-frame">
+        <div class="section-tag reveal"><span>BUILD YOUR ESTIMATE</span><span>필요한 품목과 조건을 상담 전에 간편하게 정리하세요</span></div>
+        <div class="quote-catalog-head">
+          <h2 class="display-title impact-title reveal">필요한 품목을<br><em>견적에 담아보세요.</em></h2>
+          <p class="reveal">구매나 결제가 아닌 상담용 견적 구성입니다. 정확한 규격을 몰라도 괜찮습니다. 품목을 담은 뒤 수량과 포장 조건을 아는 만큼만 선택해 주세요.</p>
+        </div>
+        <div class="quote-product-grid">
+          <article class="quote-product reveal" data-product-id="portion" data-product-name="한우·돈육 부분육">
+            <span>01 · PRIMARY CUT</span><h3>한우·돈육 부분육</h3><p>납품 규격과 사용 용도에 맞춘 정형·부분육 상담</p><button type="button" class="add-quote">견적에 담기 <i>＋</i></button>
+          </article>
+          <article class="quote-product reveal" data-product-id="retail" data-product-name="소포장 정육">
+            <span>02 · RETAIL PACK</span><h3>소포장 정육</h3><p>판매 단위와 진열 환경을 고려한 소분·포장 상담</p><button type="button" class="add-quote">견적에 담기 <i>＋</i></button>
+          </article>
+          <article class="quote-product reveal" data-product-id="gift" data-product-name="한우 선물세트">
+            <span>03 · GIFT SET</span><h3>한우 선물세트</h3><p>부위 구성과 패키지 목적에 맞춘 세트 상품 상담</p><button type="button" class="add-quote">견적에 담기 <i>＋</i></button>
+          </article>
+          <article class="quote-product reveal" data-product-id="business" data-product-name="업소용 가공">
+            <span>04 · FOOD SERVICE</span><h3>업소용 가공</h3><p>식당·급식·유통 납품에 필요한 규격과 생산 상담</p><button type="button" class="add-quote">견적에 담기 <i>＋</i></button>
+          </article>
+          <article class="quote-product reveal" data-product-id="processed" data-product-name="육포·가공제품">
+            <span>05 · PROCESSED</span><h3>육포·가공제품</h3><p>제품 특성과 유통 흐름에 맞춘 가공·포장 상담</p><button type="button" class="add-quote">견적에 담기 <i>＋</i></button>
+          </article>
+        </div>
+        <div class="quote-catalog-cta reveal"><div><strong>어떤 품목을 골라야 할지 모르시나요?</strong><span>제품 용도만 알려주셔도 상담을 시작할 수 있습니다.</span></div><a href="tel:0437537110">043. 753. 7110</a></div>
+      </div>
+    </section>
+
     <section class="quality section" id="quality" data-chapter="QUALITY">
       <div class="chapter-frame quality-frame">
       <div class="section-tag reveal"><span>FOOD SAFETY</span><span>안전한 먹거리를 위한 기본 원칙</span></div>
@@ -271,6 +393,7 @@
         <h2 class="impact-title reveal">견적 상담은<br><em>이 네 가지</em>부터.</h2>
         <p class="reveal">정확한 사양이 아직 없어도 괜찮습니다. 알고 계신 범위만 말씀해 주시면 상담을 시작할 수 있습니다.</p>
         <div class="inquiry-actions reveal">
+          <button class="button-primary quote-open" type="button">품목별 견적 만들기</button>
           <a class="button-primary" href="tel:0437537110">043. 753. 7110 전화 상담</a>
           <a class="button-soft" href="#contact">사업장 정보 보기</a>
         </div>
