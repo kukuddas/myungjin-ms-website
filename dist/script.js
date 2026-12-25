@@ -26,6 +26,7 @@ const menuQuoteButton=document.getElementById("menuQuoteButton");
 const quoteStorageKey="mjms-estimate-draft-v1";
 let quoteState={items:[],contact:{customer:"",phone:"",memo:""}};
 let toastTimer;
+let quoteOpener;
 
 try{
   const saved=JSON.parse(localStorage.getItem(quoteStorageKey));
@@ -33,16 +34,32 @@ try{
 }catch(error){console.warn("견적 임시 저장값을 불러오지 못했습니다.",error)}
 
 function saveQuote(){
-  localStorage.setItem(quoteStorageKey,JSON.stringify(quoteState));
+  try {
+    localStorage.setItem(quoteStorageKey,JSON.stringify(quoteState));
+  } catch {
+    showToast("이 기기에 저장할 수 없습니다. 상담 내용을 복사해 주세요.");
+  }
 }
 
-function setQuote(open){
+function setQuote(open, itemId){
+  const wasOpen=quoteDrawer.classList.contains("open");
+  if(open && !wasOpen) quoteOpener=document.activeElement;
   quoteDrawer.classList.toggle("open",open);
   quoteBackdrop.classList.toggle("open",open);
   quoteDrawer.setAttribute("aria-hidden",String(!open));
   quoteBackdrop.setAttribute("aria-hidden",String(!open));
   document.body.classList.toggle("quote-open",open);
-  if(open){setMenu(false);setTimeout(()=>quoteClose.focus(),80)}
+  if(open){
+    setMenu(false);
+    const body=quoteDrawer.querySelector(".quote-drawer-body");
+    const item=[...quoteItemsRoot.children].find(row=>row.dataset.itemId===itemId);
+    if(item) body.scrollTop=item.offsetTop-body.offsetTop-12;
+    else body.scrollTop=0;
+    quoteClose.focus({preventScroll:true});
+  }else if(wasOpen){
+    const target=menuPanel.contains(quoteOpener) ? menuToggle : quoteOpener;
+    target?.focus({preventScroll:true});
+  }
 }
 
 function quoteOption(value,label,current){
@@ -55,9 +72,10 @@ function escapeValue(value){
 
 function renderQuote(){
   quoteItemsRoot.innerHTML=quoteState.items.map((item,index)=>`
-    <article class="quote-item" data-item-id="${escapeValue(item.id)}">
-      <div class="quote-item-head"><div><small>ITEM ${String(index+1).padStart(2,"0")}</small><h3>${escapeValue(item.name)}</h3></div><button class="quote-remove" type="button" data-action="remove">삭제</button></div>
+    <article class="quote-item${item.packagingInquiry?" packaging-inquiry":""}" data-item-id="${escapeValue(item.id)}">
+      <div class="quote-item-head"><div><small>ITEM ${String(index+1).padStart(2,"0")}</small><h3>${item.packagingInquiry?"포장 견적 문의":escapeValue(item.name)}</h3></div><button class="quote-remove" type="button" data-action="remove">삭제</button></div>
       <div class="quote-options">
+        ${item.packagingInquiry ? `<label class="wide"><span>제품명 또는 부위</span><input data-field="name" type="text" value="${escapeValue(item.name)}" placeholder="예: 한우 등심, 돈육 삼겹살"></label>` : ""}
         <label><span>예상 수량</span><input data-field="quantity" type="text" value="${escapeValue(item.quantity)}" placeholder="예: 월 500팩"></label>
         <label><span>팩 규격</span><input data-field="packSize" type="text" value="${escapeValue(item.packSize)}" placeholder="예: 500g/팩"></label>
         <label><span>포장 방식</span><select data-field="packaging">${quoteOption("상담 후 결정","상담 후 결정",item.packaging)}${quoteOption("진공 포장","진공 포장",item.packaging)}${quoteOption("열성형 진공","열성형 진공",item.packaging)}${quoteOption("스킨 포장","스킨 포장",item.packaging)}${quoteOption("종이 스킨 포장","종이 스킨 포장",item.packaging)}${quoteOption("가스치환 포장","가스치환 포장",item.packaging)}</select></label>
@@ -85,8 +103,48 @@ function addQuoteItem(card){
     renderQuote();
     showToast(`${card.dataset.productName}을(를) 담았습니다.`);
   }
-  setQuote(true);
+  setQuote(true,id);
 }
+
+function openPackagingQuote(card){
+  const packaging=card.dataset.packaging;
+  let item=quoteState.items.find(entry=>entry.packagingInquiry && entry.packaging===packaging);
+  if(!item){
+    item={
+      id:"packaging-"+Date.now(),
+      packagingInquiry:true,
+      name:"",
+      packaging,
+      quantity:"",
+      packSize:"",
+      temperature:"상담 후 결정",
+      memo:""
+    };
+    quoteState.items.unshift(item);
+    saveQuote();
+    renderQuote();
+  }
+  setQuote(true,item.id);
+}
+
+document.querySelectorAll(".packaging-card[data-packaging]").forEach(card=>{
+  card.addEventListener("click",()=>{
+    card.querySelector(".packaging-quote").focus({preventScroll:true});
+    openPackagingQuote(card);
+  });
+});
+
+quoteDrawer.addEventListener("keydown",event=>{
+  if(event.key!=="Tab") return;
+  const controls=[...quoteDrawer.querySelectorAll("button,a[href],input,select,textarea")]
+    .filter(element=>element.getClientRects().length && !element.disabled);
+  const first=controls[0];
+  const last=controls.at(-1);
+  if(event.shiftKey && document.activeElement===first || !event.shiftKey && document.activeElement===last){
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+});
 
 function showToast(message){
   quoteToast.textContent=message;
@@ -129,7 +187,7 @@ quoteForm.addEventListener("input",()=>{
 function buildQuoteText(){
   const lines=["[명진엠에스 견적 상담 요청]",""];
   quoteState.items.forEach((item,index)=>{
-    lines.push(`${index+1}. ${item.name}`);
+    lines.push(`${index+1}. ${item.name.trim()||"품목 상담 후 결정"}`);
     lines.push(`- 예상 수량: ${item.quantity||"상담 후 결정"}`);
     lines.push(`- 팩 규격: ${item.packSize||"상담 후 결정"}`);
     lines.push(`- 포장 방식: ${item.packaging}`);
