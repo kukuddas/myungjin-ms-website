@@ -215,12 +215,20 @@ function renderShopProducts(){
   if(sort==="high")products.sort((a,b)=>b.price-a.price);
   if(sort==="name")products.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
   const grid=document.getElementById("shopProductGrid");
+  grid.querySelectorAll(".shop-product-card").forEach(card=>observer.unobserve(card));
+  const selectedCategory=document.querySelector("#shopCategories .active");
+  document.getElementById("shopResults").textContent =
+    selectedCategory.textContent + " · " + products.length + "개 상품";
   if(!products.length){grid.innerHTML='<div class="shop-empty-result">검색 조건에 맞는 상품이 없습니다.</div>';return}
   grid.innerHTML=products.map(product=>`
-    <article class="shop-product-card reveal visible" data-shop-id="${product.id}">
+    <article class="shop-product-card" data-shop-id="${product.id}" data-category="${product.category}">
       <div class="shop-product-image"><img src="${product.image}" alt="${product.name} 예시 이미지"><span>${product.badge}</span><button class="wish-button${shopWishes.has(product.id)?" active":""}" type="button" aria-label="${product.name} 찜하기" aria-pressed="${shopWishes.has(product.id)}">♥</button></div>
       <div class="shop-product-copy"><span>${product.categoryLabel} · ${product.unit}</span><h3>${product.name}</h3><p>${product.description}</p><div class="shop-product-price"><strong>${formatPrice(product.price)}</strong><small>예시 가격</small></div><div class="shop-product-actions"><button class="shop-detail-open" type="button">상세보기</button><button class="shop-add-cart" type="button">장바구니</button></div></div>
     </article>`).join("");
+  grid.querySelectorAll(".shop-product-card").forEach((card,index)=>{
+    card.style.setProperty("--reveal-delay",Math.min(index * 55, 165) + "ms");
+    observer.observe(card);
+  });
 }
 
 function renderShopCart(){
@@ -253,7 +261,16 @@ function openProductModal(id){
   document.getElementById("productModalQty").value=1;setProductModal(true);
 }
 
-document.getElementById("shopCategories").addEventListener("click",event=>{const button=event.target.closest("button[data-category]");if(!button)return;shopCategory=button.dataset.category;document.querySelectorAll("#shopCategories button").forEach(item=>item.classList.toggle("active",item===button));renderShopProducts()});
+document.getElementById("shopCategories").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-category]");
+  if(!button || shopCategory===button.dataset.category) return;
+  shopCategory=button.dataset.category;
+  document.querySelectorAll("#shopCategories button").forEach(item=>{
+    item.classList.toggle("active",item===button);
+    item.setAttribute("aria-pressed",String(item===button));
+  });
+  renderShopProducts();
+});
 document.getElementById("shopSearch").addEventListener("input",renderShopProducts);
 document.getElementById("shopSort").addEventListener("change",renderShopProducts);
 document.getElementById("shopProductGrid").addEventListener("click",event=>{
@@ -274,13 +291,13 @@ checkoutOpen.addEventListener("click",()=>{if(!shopCartState.length)return;setSh
 document.getElementById("checkoutClose").addEventListener("click",()=>setCheckout(false));
 checkoutModal.addEventListener("click",event=>{if(event.target===checkoutModal)setCheckout(false)});
 document.getElementById("checkoutForm").addEventListener("submit",event=>{event.preventDefault();showToast("주문·결제 연동 전 데모 화면입니다.");setCheckout(false)});
-renderShopProducts();renderShopCart();
+renderShopCart();
 
 const chapterSections=[...document.querySelectorAll("[data-chapter]")];
 chapterSections.forEach(section=>{
   section.classList.add("chapter-step");
   section.querySelectorAll(".reveal").forEach((el,index)=>{
-    el.style.setProperty("--reveal-delay",Math.min(index*70,350)+"ms");
+    el.style.setProperty("--reveal-delay",Math.min(index*55,165)+"ms");
   });
   if(!section.classList.contains("hero")){
     const stamp=document.createElement("span");
@@ -293,8 +310,9 @@ chapterSections.forEach(section=>{
 
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
-},{threshold:.1,rootMargin:"0px 0px -8% 0px"});
+},{threshold:0,rootMargin:"0px 0px -24px 0px"});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+renderShopProducts();
 
 const chapterObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>entry.target.classList.toggle("chapter-active",entry.isIntersecting));
@@ -309,18 +327,27 @@ const progressNumber=document.getElementById("progressNumber");
 const progressBar=document.getElementById("progressBar");
 progressBar.style.height=(100/chapterSections.length)+"%";
 let ticking=false;
+const navigationLinks=document.querySelectorAll(".desktop-nav a, .menu-panel nav a");
+const sectionGroups={
+  products:"business", "quote-catalog":"inquiry", facility:"quality", history:"about",
+  process:"business", contact:"contact", home:"home"
+};
+let currentSection;
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 function updateScroll(){
   const y=window.scrollY;
   header.classList.toggle("scrolled",y>40);
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&window.innerWidth>900){
-    heroBg.style.transform="translateY("+(y*.07)+"px) scale(1.04)";
+  if(!reducedMotion.matches&&window.innerWidth>900){
+    if(y<window.innerHeight) heroBg.style.transform="translateY("+(y*.07)+"px) scale(1.04)";
     const process=document.querySelector(".process");
     const rect=process.getBoundingClientRect();
     if(rect.top<window.innerHeight&&rect.bottom>0)processBg.style.transform="translateY("+(-rect.top*.025)+"px) scale(1.06)";
   }
   chapterTransitions.forEach(chapter=>{
+    if(reducedMotion.matches) return;
     const rect=chapter.getBoundingClientRect();
-    const progress=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(window.innerHeight+rect.height*.35)));
+    if(rect.top>window.innerHeight || rect.bottom<0) return;
+    const progress=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(window.innerHeight*.7)));
     chapter.style.setProperty("--chapter-progress",progress.toFixed(3));
   });
   let activeIndex=0;
@@ -329,10 +356,20 @@ function updateScroll(){
     if(rect.top<=window.innerHeight*.48)activeIndex=index;
   });
   const active=chapterSections[activeIndex];
-  progressLabel.textContent=active.dataset.chapter;
-  progressNumber.textContent=String(activeIndex+1).padStart(2,"0")+" / "+String(chapterSections.length).padStart(2,"0");
-  progressBar.style.transform="translateY("+(activeIndex*100)+"%)";
+  if(active!==currentSection){
+    currentSection=active;
+    progressLabel.textContent=active.dataset.chapter;
+    progressNumber.textContent=String(activeIndex+1).padStart(2,"0")+" / "+String(chapterSections.length).padStart(2,"0");
+    progressBar.style.transform="translateY("+(activeIndex*100)+"%)";
+    navigationLinks.forEach(link=>{
+      const target=link.hash.slice(1);
+      const selected=link.closest(".desktop-nav") ? (sectionGroups[active.id] || active.id) : active.id;
+      if(target===selected) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  }
   ticking=false;
 }
 window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});
+window.addEventListener("resize",updateScroll);
 updateScroll();

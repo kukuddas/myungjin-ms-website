@@ -146,8 +146,12 @@
       <div class="hero-content">
         <p class="eyebrow reveal">MEAT PROCESSING · PACKAGING</p>
         <h1 class="reveal"><span>기준을 다듬고,</span><span>신선함을 완성하다.</span></h1>
-        <p class="hero-copy reveal">농장에서 식탁으로 이어지는 과정 속에서<br>돈육 가공의 본질에 집중합니다.</p>
-        <div class="hero-actions reveal"><a class="hero-shop" href="#shop">온라인몰 둘러보기</a><a class="hero-cta" href="#about">명진엠에스 알아보기</a></div>
+        <p class="hero-copy reveal">농장에서 식탁으로 이어지는 과정 속에서 <br>돈육 가공의 본질에 집중합니다.</p>
+        <div class="hero-actions reveal">
+          <a class="hero-shop" href="#shop">온라인몰 둘러보기</a>
+          <a class="hero-cta" href="#quote-catalog">기업 견적 받기</a>
+          <a class="hero-about" href="#about">회사소개</a>
+        </div>
         <div class="hero-points reveal" aria-label="주요 서비스">
           <span>축산물 가공</span><span>맞춤 포장</span><span>냉장·냉동 출고</span>
         </div>
@@ -158,7 +162,7 @@
       </div>
     </section>
 
-    <section class="shop section" id="shop" data-chapter="SHOP">
+    <section class="shop section" id="shop" data-chapter="온라인몰">
       <div class="chapter-frame shop-frame">
         <div class="section-tag reveal"><span>MYUNGJIN ONLINE SHOP</span><span>가정에서 간편하게 만나는 명진엠에스</span></div>
         <div class="shop-head">
@@ -166,16 +170,23 @@
           <div class="shop-intro reveal"><strong>일반 구매와 기업 견적을 분리했습니다.</strong><p>소량 완제품은 온라인몰에서, 대량·맞춤 가공은 견적 바구니에서 편리하게 확인할 수 있습니다.</p><span>※ 아래 상품명과 가격은 쇼핑몰 구축용 예시입니다.</span></div>
         </div>
         <div class="shop-toolbar reveal">
-          <div class="shop-categories" id="shopCategories" aria-label="상품 카테고리"><button class="active" type="button" data-category="all">전체</button><button type="button" data-category="beef">한우</button><button type="button" data-category="pork">돈육</button><button type="button" data-category="gift">선물세트</button><button type="button" data-category="processed">가공식품</button></div>
+          <div class="shop-categories" id="shopCategories" role="group" aria-label="상품 카테고리">
+            <button class="active" type="button" data-category="all" aria-pressed="true">전체</button>
+            <button type="button" data-category="beef" aria-pressed="false">한우</button>
+            <button type="button" data-category="pork" aria-pressed="false">돈육</button>
+            <button type="button" data-category="gift" aria-pressed="false">선물세트</button>
+            <button type="button" data-category="processed" aria-pressed="false">가공식품</button>
+          </div>
           <label class="shop-search"><span class="sr-only">상품 검색</span><input id="shopSearch" type="search" placeholder="상품명을 검색하세요"><b>검색</b></label>
           <label class="shop-sort"><span class="sr-only">상품 정렬</span><select id="shopSort"><option value="featured">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">상품명순</option></select></label>
         </div>
+        <p class="shop-results" id="shopResults" role="status"></p>
         <div class="shop-product-grid" id="shopProductGrid"></div>
         <div class="shop-benefits reveal"><article><strong>저온 배송</strong><span>냉장·냉동 배송 정책 연결 예정</span></article><article><strong>안전 결제</strong><span>PG 계약 후 카드·간편결제 연결</span></article><article><strong>주문 조회</strong><span>회원·비회원 주문조회 기능 연결</span></article><article><strong>기업 구매</strong><span><a href="#quote-catalog">대량·맞춤 견적 바로가기</a></span></article></div>
       </div>
     </section>
 
-    <section class="manifesto section" id="about" data-chapter="ABOUT">
+    <section class="manifesto section" id="about" data-chapter="회사소개">
       <div class="chapter-frame manifesto-frame">
       <div class="section-tag reveal"><span>ABOUT US</span><span>농업회사법인 주식회사 명진엠에스</span></div>
       <div class="manifesto-grid">
@@ -199,7 +210,7 @@
       </div>
     </section>
 
-    <section class="business section dark" id="business" data-chapter="BUSINESS">
+    <section class="business section dark" id="business" data-chapter="사업역량">
       <div class="chapter-frame business-frame">
       <div class="section-tag light reveal"><span>WHAT WE DO</span><span>가공부터 포장까지, 상품의 완성도를 설계합니다</span></div>
       <div class="business-grid">
@@ -225,7 +236,7 @@
       </div>
     </section>
 
-    <section class="packaging section" id="packaging" data-chapter="PACKAGING">
+    <section class="packaging section" id="packaging" data-chapter="포장 솔루션">
       <div class="chapter-frame packaging-frame">
       <div class="section-tag reveal"><span>PACKAGING SOLUTIONS</span><span>제품과 유통 환경에 맞춘 포장 선택</span></div>
       <div class="packaging-head">
@@ -255,7 +266,7 @@
       </div>
     </section>
 
-    <section class="process" id="process" data-chapter="PROCESS">
+    <section class="process" id="process" data-chapter="생산공정">
       <div class="process-bg" aria-hidden="true"></div>
       <div class="process-overlay"></div>
       <div class="process-content">
@@ -274,7 +285,7 @@
       </div>
     </section>
 
-    <section class="applications section" id="products" data-chapter="PRODUCTS">
+    <section class="applications section" id="products" data-chapter="상품 유형">
       <div class="chapter-frame applications-frame">
       <div class="applications-visual reveal">
         <img src="./assets/products.png" alt="명진엠에스의 소포장 정육 제품과 선물세트 구성">
@@ -293,7 +304,7 @@
       </div>
     </section>
 
-    <section class="quote-catalog section" id="quote-catalog" data-chapter="ESTIMATE">
+    <section class="quote-catalog section" id="quote-catalog" data-chapter="기업 견적">
       <div class="chapter-frame">
         <div class="section-tag reveal"><span>BUILD YOUR ESTIMATE</span><span>필요한 품목과 조건을 상담 전에 간편하게 정리하세요</span></div>
         <div class="quote-catalog-head">
@@ -321,7 +332,7 @@
       </div>
     </section>
 
-    <section class="quality section" id="quality" data-chapter="QUALITY">
+    <section class="quality section" id="quality" data-chapter="품질관리">
       <div class="chapter-frame quality-frame">
       <div class="section-tag reveal"><span>FOOD SAFETY</span><span>안전한 먹거리를 위한 기본 원칙</span></div>
       <div class="quality-head">
@@ -337,7 +348,7 @@
       </div>
     </section>
 
-    <section class="facility dark" id="facility" data-chapter="FACILITY">
+    <section class="facility dark" id="facility" data-chapter="생산시설">
       <div class="chapter-frame facility-frame">
       <div class="facility-grid">
         <figure class="facility-photo facility-main reveal">
@@ -358,7 +369,7 @@
       </div>
     </section>
 
-    <section class="history section" id="history" data-chapter="HISTORY">
+    <section class="history section" id="history" data-chapter="회사 연혁">
       <div class="chapter-frame history-frame">
       <div class="section-tag reveal"><span>MILESTONES</span><span>브로셔 수록 기준 · 2009—2022</span></div>
       <div class="history-layout">
@@ -377,7 +388,7 @@
       </div>
     </section>
 
-    <section class="statement section" data-chapter="STANDARD">
+    <section class="statement section" data-chapter="품질 원칙">
       <div class="statement-wipe" aria-hidden="true"></div>
       <div class="chapter-frame statement-frame">
       <p class="statement-small reveal">FROM PROCESS TO PLATE</p>
@@ -386,7 +397,7 @@
       </div>
     </section>
 
-    <section class="inquiry section" id="inquiry" data-chapter="INQUIRY">
+    <section class="inquiry section" id="inquiry" data-chapter="견적 상담">
       <div class="chapter-frame inquiry-frame">
       <div class="inquiry-copy">
         <p class="eyebrow reveal">QUICK ESTIMATE GUIDE</p>
@@ -407,7 +418,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" data-chapter="CONTACT">
+    <section class="contact" id="contact" data-chapter="사업장 안내">
       <div class="chapter-frame contact-frame">
       <div class="contact-head">
         <p class="eyebrow reveal">CONTACT & LOCATION</p>
